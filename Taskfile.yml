@@ -55,3 +55,10 @@ tasks:
     silent: true
     cmds:
     - task: default
+
+  hooks:install:
+    desc: "Configure git pour utiliser les hooks versionnés dans .githooks/"
+    silent: true
+    cmds:
+    - git config core.hooksPath .githooks
+    - echo "✅ Git hooks activés (core.hooksPath=.githooks)"
