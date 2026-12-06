@@ -14,7 +14,6 @@ includes:
 
 vars:
   # Variables avec valeurs par défaut depuis .env ou valeurs de fallback
-  PROJECT_NAME: '{{.PROJECT_NAME | default "github"}}'
   ENVIRONMENT: '{{.ENVIRONMENT | default "development"}}'
   STACK_NAME: '{{.STACK | default "github"}}'
 
@@ -29,26 +28,6 @@ tasks:
     - task --list
     - echo ""
 
-  lint:all:
-    desc: "Exécute tous les linters disponibles"
-    cmds:
-    - task: lint:yml
-      vars:
-        IGNORE_DIR: "taskfiles,apps"
-    - task: lint:md
-      vars:
-        IGNORE_DIR: "taskfiles,apps"
-    - task: lint:action
-
-  info:
-    desc: "Affiche les informations du projet avec les variables d'environnement"
-    silent: true
-    cmds:
-    - |
-      export PROJECT_VERSION=$(jq -r .version package.json)
-      echo "🛠️  {{.PROJECT_NAME}} v$PROJECT_VERSION - Collection de Taskfiles"
-      echo "Environnement: {{.ENVIRONMENT}}"
-
   help:
     desc: "Affiche l'aide détaillée"
     aliases: [ h ]
@@ -62,3 +41,23 @@ tasks:
     cmds:
     - git config core.hooksPath .githooks
     - echo "✅ Git hooks activés (core.hooksPath=.githooks)"
+
+  info:
+    desc: "Affiche les informations du projet avec les variables d'environnement"
+    silent: true
+    cmds:
+    - |
+      export PROJECT_VERSION=$(jq -r .version package.json)
+      echo "🛠️  {{.STACK_NAME}} v$PROJECT_VERSION - Collection de Taskfiles"
+      echo "Environnement: {{.ENVIRONMENT}}"
+
+  lint:all:
+    desc: "Exécute tous les linters disponibles"
+    cmds:
+    - task: lint:yml
+      vars:
+        IGNORE_DIR: "taskfiles,apps"
+    - task: lint:md
+      vars:
+        IGNORE_DIR: "taskfiles,apps"
+    - task: lint:action
