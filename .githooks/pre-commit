@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Run the project's lint suite before each commit.
+set -e
+task lint:all
